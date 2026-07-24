@@ -11,6 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -35,5 +36,25 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    //Relaciones
+    public function ventas(): HasMany
+    {
+        return $this->hasMany(CabeceraVenta::class, 'usuario_id');
+    }
+
+    public function compras(): HasMany
+    {
+        return $this->hasMany(CabeceraCompra::class, 'usuario_id');
+    }
+
+    public function regularizaciones(): HasMany
+    {
+        return $this->hasMany(CabeceraRegularizacion::class, 'usuario_id');
+    }
+
+    public function kardex(): HasMany
+    {
+        return $this->hasMany(Kardex::class, 'usuario_id');
     }
 }
