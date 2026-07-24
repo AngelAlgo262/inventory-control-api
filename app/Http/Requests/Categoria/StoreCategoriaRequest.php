@@ -12,7 +12,7 @@ class StoreCategoriaRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,8 @@ class StoreCategoriaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'nombre' => ['required', 'string', 'max:100', 'unique:categorias,nombre'],
+            'descripcion' => ['nullable', 'string', 'max:500'],
         ];
     }
 }
