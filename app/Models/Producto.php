@@ -17,13 +17,15 @@ class Producto extends Model
         'categoria_id',
         'codigo_barras',
         'nombre',
-        'precio_compra',
-        'precio_publico',
+        'descripcion',
         'stock',
-        'stock_minimo',
+        'precio_publico',
         'ubicacion',
+        'precio_compra',
+        'stock_minimo',
         'fecha_ultima_compra',
         'activo',
+        'imagen_path',
     ];
 
     protected $casts = [

@@ -4,6 +4,7 @@ namespace App\Http\Requests\Categoria;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateCategoriaRequest extends FormRequest
 {
@@ -22,9 +23,29 @@ class UpdateCategoriaRequest extends FormRequest
      */
     public function rules(): array
     {
+        $categoriaId = $this->route('categoria');
+
         return [
-            'nombre' => ['required', 'string', 'max:100', 'unique:categorias,nombre,' . $this->route('categoria')],
+            'nombre' => [
+                'sometimes', 
+                'required', 
+                'string', 
+                'max:100', 
+                Rule::unique('categorias', 'nombre')->ignore($categoriaId)
+            ],
             'descripcion' => ['nullable', 'string', 'max:500'],
+        ];
+    }
+
+    /**
+     * Mensajes de error personalizados para la categoría.
+     */
+    public function messages(): array
+    {
+        return [
+            'nombre.required' => 'El nombre de la categoría es obligatorio.',
+            'nombre.unique' => 'Ya existe una categoría con este nombre.',
+            'descripcion.max' => 'La descripción no puede exceder los 500 caracteres.',
         ];
     }
 }

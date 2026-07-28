@@ -16,13 +16,15 @@ return new class extends Migration
             $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
             $table->string('codigo_barras', 50)->unique()->nullable();
             $table->string('nombre', 150);
-            $table->decimal('precio_compra', 10, 2);
-            $table->decimal('precio_publico', 10, 2);
+            $table->string('descripcion', 250);
             $table->integer('stock')->default(0);
-            $table->integer('stock_minimo')->default(5);
+            $table->decimal('precio_publico', 10, 2);
             $table->string('ubicacion', 50)->nullable();
+            $table->decimal('precio_compra', 10, 2)->default(1);
+            $table->integer('stock_minimo')->default(5);
             $table->timestamp('fecha_ultima_compra')->nullable();
             $table->boolean('activo')->default(true);
+            $table->string('imagen_path')->nullable();
             $table->timestamps();
         });
     }

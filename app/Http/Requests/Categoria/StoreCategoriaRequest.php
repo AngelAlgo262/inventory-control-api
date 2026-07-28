@@ -27,4 +27,15 @@ class StoreCategoriaRequest extends FormRequest
             'descripcion' => ['nullable', 'string', 'max:500'],
         ];
     }
+    /**
+     * Mensajes de error personalizados para la categoría.
+     */
+    public function messages(): array
+    {
+        return [
+            'nombre.required' => 'El nombre de la categoría es obligatorio.',
+            'nombre.unique' => 'Ya existe una categoría con este nombre.',
+            'descripcion.max' => 'La descripción no puede exceder los 500 caracteres.',
+        ];
+    }
 }
