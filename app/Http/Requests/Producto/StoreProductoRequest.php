@@ -27,11 +27,11 @@ class StoreProductoRequest extends FormRequest
             'codigo_barras' => 'nullable|string|max:50|unique:productos,codigo_barras',
             'nombre' => 'required|string|max:150',
             'descripcion' => 'nullable|string',
-            'precio_publico' => 'required|numeric|min:1',
-            'precio_compra' => 'nullable|numeric|min:1',
             'stock' => 'required|integer|min:1',
-            'stock_minimo' =>  'nullable|numeric|min:5',
+            'precio_publico' => 'required|numeric|min:1',
             'ubicacion' => 'nullable|string|max:100',
+            'precio_compra' => 'nullable|numeric|min:1',
+            'stock_minimo' =>  'nullable|numeric|min:5',
             'imagen_path' => 'nullable|url',
         ];
     }

@@ -14,7 +14,8 @@ class Kardex extends Model
 
     protected $fillable = [
         'producto_id',
-        'usuario_id',
+        'user_id',
+        'cabecera_venta_id',
         'documento_referencia',
         'tipo_movimiento',
         'piezas',
@@ -35,6 +36,11 @@ class Kardex extends Model
 
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'usuario_id');
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+     public function cabecera_venta(): BelongsTo
+    {
+        return $this->belongsTo(CabeceraVenta::class, 'cabecera_venta_id');
     }
 }

@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('kardex', function (Blueprint $table) {
             $table->id();
             $table->foreignId('producto_id')->constrained('productos')->onDelete('cascade');
-            $table->foreignId('usuario_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('cabecera_venta_id')->constrained('cabecera_ventas')->onDelete('cascade');
             $table->string('documento_referencia', 50);
             $table->enum('tipo_movimiento', ['E', 'R', 'C', 'V']); // Entradas, Regulación, Compra, Venta
             $table->integer('piezas');

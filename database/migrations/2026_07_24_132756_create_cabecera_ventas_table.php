@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('cabecera_ventas', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('usuario_id')->constrained('users')->onDelete('cascade');
-            $table->string('folio_venta', 20)->unique();
-            $table->string('movimiento', 20)->default('Salida');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->string('folio', 100)->unique();
             $table->decimal('total', 10, 2);
+            $table->string('metodo_pago', 100)->default('Efectivo');
+            $table->decimal('monto_recibido', 10, 2);
+            $table->decimal('cambio', 10, 2);
+            $table->string('observaciones', 250);
+            $table->string('movimiento', 20)->default('V');
             $table->timestamp('fecha_venta');
             $table->timestamps();
         });

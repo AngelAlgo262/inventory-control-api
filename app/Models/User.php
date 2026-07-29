@@ -40,21 +40,21 @@ class User extends Authenticatable
     //Relaciones
     public function ventas(): HasMany
     {
-        return $this->hasMany(CabeceraVenta::class, 'usuario_id');
+        return $this->hasMany(CabeceraVenta::class, 'user_id');
     }
 
     public function compras(): HasMany
     {
-        return $this->hasMany(CabeceraCompra::class, 'usuario_id');
+        return $this->hasMany(CabeceraCompra::class, 'user_id');
     }
 
     public function regularizaciones(): HasMany
     {
-        return $this->hasMany(CabeceraRegularizacion::class, 'usuario_id');
+        return $this->hasMany(CabeceraRegularizacion::class, 'user_id');
     }
 
     public function kardex(): HasMany
     {
-        return $this->hasMany(Kardex::class, 'usuario_id');
+        return $this->hasMany(Kardex::class, 'user_id');
     }
 }

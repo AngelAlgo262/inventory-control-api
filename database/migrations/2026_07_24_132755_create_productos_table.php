@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
             $table->string('codigo_barras', 50)->unique()->nullable();
             $table->string('nombre', 150);
-            $table->string('descripcion', 250);
+            $table->string('descripcion', 250)->nullable();
             $table->integer('stock')->default(0);
             $table->decimal('precio_publico', 10, 2);
             $table->string('ubicacion', 50)->nullable();

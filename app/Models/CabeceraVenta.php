@@ -14,10 +14,14 @@ class CabeceraVenta extends Model
     protected $table = 'cabecera_ventas';
 
     protected $fillable = [
-        'usuario_id',
-        'folio_venta',
-        'movimiento',
+        'user_id',
+        'folio',
         'total',
+        'metodo_pago',
+        'monto_recibido',
+        'cambio',
+        'observaciones', 
+        'movimiento',
         'fecha_venta',
     ];
 
@@ -28,11 +32,16 @@ class CabeceraVenta extends Model
 
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'usuario_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function detalles(): HasMany
     {
         return $this->hasMany(DetalleVenta::class, 'cabecera_venta_id');
+    }
+
+    public function kardex(): HasMany
+    {
+        return $this->hasMany(Kardex::class, 'cabecera_venta_id');
     }
 }
