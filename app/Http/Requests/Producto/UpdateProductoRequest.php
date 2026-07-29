@@ -19,11 +19,10 @@ class UpdateProductoRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
-        // Obtener el ID del producto desde el parámetro de la ruta ({producto})
         $productoId = $this->route('producto');
 
         return [
@@ -37,25 +36,31 @@ class UpdateProductoRequest extends FormRequest
             'nombre' => ['sometimes', 'required', 'string', 'max:150'],
             'descripcion' => ['nullable', 'string'],
             'precio_publico' => ['sometimes', 'required', 'numeric', 'min:1'],
-            'precio_compra' => ['nullable', 'numeric', 'min:0'],
-            'stock' => ['sometimes', 'required', 'integer', 'min:0'],
+            'precio_compra' => ['nullable', 'numeric', 'min:1'],
+            'stock' => ['sometimes', 'required', 'integer', 'min:1'],
+            'stock_minimo' => ['nullable', 'numeric', 'min:5'],
             'ubicacion' => ['nullable', 'string', 'max:100'],
-            'imagen_path' => ['nullable', 'string', 'max:255'],
+            'imagen_path' => ['nullable', 'url'],
             'activo' => ['nullable', 'boolean'],
-            'stock_minimo' => ['sometimes', 'required', 'integer', 'min:5'],
         ];
     }
 
     /**
-     * Mensajes de error personalizados.
+     * Mensajes de error personalizados para la actualización de productos.
      */
     public function messages(): array
     {
         return [
-            'categoria_id.exists' => 'La categoría seleccionada no existe.',
+            'categoria_id.required' => 'La categoría es obligatoria.',
+            'categoria_id.exists' => 'La categoría seleccionada no existe en el sistema.',
             'codigo_barras.unique' => 'El código de barras ya pertenece a otro producto.',
-            'precio_publico.min' => 'El precio publico no puede ser menor o igual a 0.',
-            'stock_minimo.min' => 'El stock no puede ser menor a 5.',
+            'nombre.required' => 'El nombre del producto es obligatorio.',
+            'precio_publico.required' => 'El precio público es obligatorio.',
+            'precio_publico.min' => 'El precio público no puede ser menor o igual a 0.',
+            'precio_compra.min' => 'El precio de compra no puede ser menor o igual a 0.',
+            'stock.required' => 'El campo stock es obligatorio.',
+            'stock.min' => 'El campo stock no puede ser menor o igual a 0.',
+            'stock_minimo.min' => 'El stock mínimo no puede ser menor a 5.',
         ];
     }
 }
